@@ -73,22 +73,22 @@ public class ScaleAnimation : FadeAnimation
             if (PositionIn == MoveAnimationOptions.Top)
             {
                 content.TranslationY = -topOffset;
-                taskList.Add(content.TranslateTo(_defaultTranslationX, _defaultTranslationY, DurationIn, EasingIn));
+                taskList.Add(content.TranslateToAsync(_defaultTranslationX, _defaultTranslationY, DurationIn, EasingIn));
             }
             else if (PositionIn == MoveAnimationOptions.Bottom)
             {
                 content.TranslationY = topOffset;
-                taskList.Add(content.TranslateTo(_defaultTranslationX, _defaultTranslationY, DurationIn, EasingIn));
+                taskList.Add(content.TranslateToAsync(_defaultTranslationX, _defaultTranslationY, DurationIn, EasingIn));
             }
             else if (PositionIn == MoveAnimationOptions.Left)
             {
                 content.TranslationX = -leftOffset;
-                taskList.Add(content.TranslateTo(_defaultTranslationX, _defaultTranslationY, DurationIn, EasingIn));
+                taskList.Add(content.TranslateToAsync(_defaultTranslationX, _defaultTranslationY, DurationIn, EasingIn));
             }
             else if (PositionIn == MoveAnimationOptions.Right)
             {
                 content.TranslationX = leftOffset;
-                taskList.Add(content.TranslateTo(_defaultTranslationX, _defaultTranslationY, DurationIn, EasingIn));
+                taskList.Add(content.TranslateToAsync(_defaultTranslationX, _defaultTranslationY, DurationIn, EasingIn));
             }
         }
 
@@ -114,19 +114,19 @@ public class ScaleAnimation : FadeAnimation
 
             if (PositionOut == MoveAnimationOptions.Top)
             {
-                taskList.Add(content.TranslateTo(_defaultTranslationX, -topOffset, DurationOut, EasingOut));
+                taskList.Add(content.TranslateToAsync(_defaultTranslationX, -topOffset, DurationOut, EasingOut));
             }
             else if (PositionOut == MoveAnimationOptions.Bottom)
             {
-                taskList.Add(content.TranslateTo(_defaultTranslationX, topOffset, DurationOut, EasingOut));
+                taskList.Add(content.TranslateToAsync(_defaultTranslationX, topOffset, DurationOut, EasingOut));
             }
             else if (PositionOut == MoveAnimationOptions.Left)
             {
-                taskList.Add(content.TranslateTo(-leftOffset, _defaultTranslationY, DurationOut, EasingOut));
+                taskList.Add(content.TranslateToAsync(-leftOffset, _defaultTranslationY, DurationOut, EasingOut));
             }
             else if (PositionOut == MoveAnimationOptions.Right)
             {
-                taskList.Add(content.TranslateTo(leftOffset, _defaultTranslationY, DurationOut, EasingOut));
+                taskList.Add(content.TranslateToAsync(leftOffset, _defaultTranslationY, DurationOut, EasingOut));
             }
         }
 

@@ -35,11 +35,11 @@ public class FadeAnimation : BaseAnimation
     {
         if (HasBackgroundAnimation)
         {
-            return page.FadeTo(1, DurationIn, EasingIn);
+            return page.FadeToAsync(1, DurationIn, EasingIn);
         }
         if (content != null)
         {
-            return content.FadeTo(1, DurationIn, EasingIn);
+            return content.FadeToAsync(1, DurationIn, EasingIn);
         }
 
         return Task.CompletedTask;
@@ -53,11 +53,11 @@ public class FadeAnimation : BaseAnimation
 
         if (HasBackgroundAnimation)
         {
-            return page.FadeTo(0, DurationOut, EasingOut);
+            return page.FadeToAsync(0, DurationOut, EasingOut);
         }
         if (content != null)
         {
-            return content.FadeTo(0, DurationOut, EasingOut);
+            return content.FadeToAsync(0, DurationOut, EasingOut);
         }
 
         return Task.CompletedTask;

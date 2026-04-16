@@ -77,6 +77,9 @@ public class MoveAnimation : FadeBackgroundAnimation
                 content.TranslationX = leftOffset;
             }
 
+            content.HeightRequest = content.Height;
+            content.WidthRequest = content.Width;
+
             taskList.Add(content.TranslateTo(_defaultTranslationX, _defaultTranslationY, DurationIn, EasingIn));
         }
 
@@ -101,19 +104,19 @@ public class MoveAnimation : FadeBackgroundAnimation
 
             if (PositionOut == MoveAnimationOptions.Top)
             {
-                taskList.Add(content.TranslateTo(_defaultTranslationX, -topOffset, DurationOut, EasingOut));
+                taskList.Add(content.TranslateToAsync(_defaultTranslationX, -topOffset, DurationOut, EasingOut));
             }
             else if (PositionOut == MoveAnimationOptions.Bottom)
             {
-                taskList.Add(content.TranslateTo(_defaultTranslationX, topOffset, DurationOut, EasingOut));
+                taskList.Add(content.TranslateToAsync(_defaultTranslationX, topOffset, DurationOut, EasingOut));
             }
             else if (PositionOut == MoveAnimationOptions.Left)
             {
-                taskList.Add(content.TranslateTo(-leftOffset, _defaultTranslationY, DurationOut, EasingOut));
+                taskList.Add(content.TranslateToAsync(-leftOffset, _defaultTranslationY, DurationOut, EasingOut));
             }
             else if (PositionOut == MoveAnimationOptions.Right)
             {
-                taskList.Add(content.TranslateTo(leftOffset, _defaultTranslationY, DurationOut, EasingOut));
+                taskList.Add(content.TranslateToAsync(leftOffset, _defaultTranslationY, DurationOut, EasingOut));
             }
         }
 
