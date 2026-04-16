@@ -8,7 +8,7 @@ public static class AnimationHelper
 		get
 		{
 #if __ANDROID__
-			if (Android.OS.Build.VERSION.SdkInt >= Android.OS.BuildVersionCodes.O)
+			if (OperatingSystem.IsAndroidVersionAtLeast(26))
 			{
 				return Android.Animation.ValueAnimator.AreAnimatorsEnabled();
 			}

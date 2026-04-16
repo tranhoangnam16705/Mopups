@@ -16,14 +16,14 @@ internal class iOSMopups : IPopupPlatform
 
     public Task AddAsync(PopupPage page)
     {
-        var mainPage = Application.Current.MainPage;
-        mainPage.AddLogicalChild(page);
+        var mainPage = Application.Current?.Windows.FirstOrDefault()?.Page;
+        mainPage?.AddLogicalChild(page);
 
         var keyWindow = GetKeyWindow(UIApplication.SharedApplication);
         if (keyWindow?.WindowLevel == UIWindowLevel.Normal)
             keyWindow.WindowLevel = -1;
 
-        var handler = (page.Handler ??= new PopupPageHandler(page.Parent.Handler.MauiContext)) as PopupPageHandler;
+        var handler = (page.Handler ??= new PopupPageHandler(page.Parent?.Handler?.MauiContext!)) as PopupPageHandler;
 
         PopupWindow window;
 
@@ -44,7 +44,7 @@ internal class iOSMopups : IPopupPlatform
             window = new PopupWindow();
 
         window.BackgroundColor = UIColor.Clear;
-        window.RootViewController = new PopupPageRenderer(handler);
+        window.RootViewController = new PopupPageRenderer(handler!);
 
         if (window.RootViewController.View != null)
             window.RootViewController.View.BackgroundColor = UIColor.Clear;
@@ -52,27 +52,27 @@ internal class iOSMopups : IPopupPlatform
         window.WindowLevel = UIWindowLevel.Normal;
         window.MakeKeyAndVisible();
 
-        handler.ViewController.ModalPresentationStyle = UIModalPresentationStyle.OverCurrentContext;
-        handler.ViewController.ModalTransitionStyle = UIModalTransitionStyle.CoverVertical;
+        handler!.ViewController!.ModalPresentationStyle = UIModalPresentationStyle.OverCurrentContext;
+        handler.ViewController!.ModalTransitionStyle = UIModalTransitionStyle.CoverVertical;
 
 
-        return window.RootViewController.PresentViewControllerAsync(handler.ViewController, false);
+        return window.RootViewController.PresentViewControllerAsync(handler.ViewController!, false);
 
-        UIWindow GetKeyWindow(UIApplication application)
+#pragma warning disable CA1422
+        UIWindow? GetKeyWindow(UIApplication application)
         {
             if (!IsiOS13OrNewer)
                 return UIApplication.SharedApplication.KeyWindow;
 
-            var window = application
+            return application
                 .ConnectedScenes
                 .ToArray()
                 .OfType<UIWindowScene>()
                 .Where(scene => scene.Session.Role == UIWindowSceneSessionRole.Application)
                 .SelectMany(scene => scene.Windows)
                 .FirstOrDefault(window => window.IsKeyWindow);
-
-            return window;
         }
+#pragma warning restore CA1422
     }
 
     public async Task RemoveAsync(PopupPage page)
@@ -111,10 +111,12 @@ internal class iOSMopups : IPopupPlatform
                 window = null;
             }
 
+#pragma warning disable CA1422
             if (_windows.Count > 0)
                 _windows.Last().WindowLevel = UIWindowLevel.Normal;
-            else if (UIApplication.SharedApplication.KeyWindow.WindowLevel == -1)
+            else if (UIApplication.SharedApplication.KeyWindow?.WindowLevel == -1)
                 UIApplication.SharedApplication.KeyWindow.WindowLevel = UIWindowLevel.Normal;
+#pragma warning restore CA1422
         }
     }
 
@@ -124,7 +126,7 @@ internal class iOSMopups : IPopupPlatform
         {
             if (descendant is IElement child)
             {
-                IElementHandler handler = child.Handler;
+                IElementHandler? handler = child.Handler;
                 child?.Handler?.DisconnectHandler();
                 (handler?.PlatformView as UIView)?.RemoveFromSuperview();
                 (handler?.PlatformView as UIView)?.Dispose();

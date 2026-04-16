@@ -9,7 +9,6 @@ namespace Mopups.Platforms.iOS
     internal class PopupWindow : UIWindow
     {
 
-        private bool _stop = false;
         public PopupWindow(IntPtr handle) : base(handle)
         {
         }

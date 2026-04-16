@@ -6,7 +6,7 @@ namespace Mopups.Platforms.iOS
     {
         public PopupPageHandler()
         {
-            SetMauiContext(MauiUIApplicationDelegate.Current.Application.Windows[0].Handler.MauiContext); //Still a hack?
+            SetMauiContext(IPlatformApplication.Current!.Application.Windows[0].Handler!.MauiContext!); //Still a hack?
         }
 
         public PopupPageHandler(IMauiContext context)

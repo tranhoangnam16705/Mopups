@@ -2,7 +2,7 @@ namespace Mopups.Extensions;
 
 public static class MauiExtensions
 {
-    public static IMauiContext FindMauiContext(this Element element, bool fallbackToAppMauiContext = true)
+    public static IMauiContext? FindMauiContext(this Element element, bool fallbackToAppMauiContext = true)
     {
         if (element is IElement fe && fe.Handler?.MauiContext != null)
             return fe.Handler.MauiContext;

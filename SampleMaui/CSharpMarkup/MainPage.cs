@@ -29,7 +29,7 @@ public partial class MainPage : ContentPage
         Title = "Popup Demo";
         Content = new ScrollView
                   {
-                      VerticalOptions = LayoutOptions.FillAndExpand,
+                      VerticalOptions = LayoutOptions.Fill,
                       Content = GenerateMainPageStackLayout()
                   };
     }
@@ -50,17 +50,6 @@ public partial class MainPage : ContentPage
         mainStackLayout.Add(AnimationLengthOutSlider = PopupAnimationLengthSlider());
         mainStackLayout.Add(GeneratePopupButton("Open Login Popup", GenerateSimpleCommandForPopup<LoginPage>()));
         mainStackLayout.Add(GeneratePopupButton("Open Aswins Popup", GenerateSimpleCommandForPopup<AswinPage>()));
-        var newButton = new Button
-                        {
-                            Text = "Switch To Prebaked Examples",
-                            BackgroundColor = Color.FromArgb("#FF7DBBE6"),
-                            TextColor = Color.FromRgb(255, 255, 255),
-                            Command = new AsyncCommand(async () =>
-                                                       {
-                                                           await Navigation.PushAsync(new PreBakedExample());
-                                                       })
-                        };
-        mainStackLayout.Add(newButton);
 
         return mainStackLayout;
 

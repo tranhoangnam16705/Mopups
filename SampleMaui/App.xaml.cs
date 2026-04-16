@@ -1,4 +1,5 @@
-﻿//using Demo.Pages;
+﻿#nullable enable
+//using Demo.Pages;
 using SampleMaui.CSharpMarkup;
 
 [assembly: XamlCompilation(XamlCompilationOptions.Skip)]
@@ -6,8 +7,8 @@ namespace SampleMaui;
 
 public partial class App : Application
 {
-    public App()
+    protected override Window CreateWindow(IActivationState? activationState)
     {
-        MainPage = new NavigationPage(new MainPage());
+        return new Window(new NavigationPage(new MainPage()));
     }
 }

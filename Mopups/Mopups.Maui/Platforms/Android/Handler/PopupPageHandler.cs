@@ -10,7 +10,7 @@ public class PopupPageHandler : PageHandler
 
     public PopupPageHandler()
     {
-        SetMauiContext(MauiApplication.Current.Application.Windows[0].Handler.MauiContext);
+        SetMauiContext(IPlatformApplication.Current!.Application.Windows[0].Handler!.MauiContext!);
     }
 
     public PopupPageHandler(IMauiContext context)

@@ -80,7 +80,7 @@ public class MoveAnimation : FadeBackgroundAnimation
             content.HeightRequest = content.Height;
             content.WidthRequest = content.Width;
 
-            taskList.Add(content.TranslateTo(_defaultTranslationX, _defaultTranslationY, DurationIn, EasingIn));
+            taskList.Add(content.TranslateToAsync(_defaultTranslationX, _defaultTranslationY, DurationIn, EasingIn));
         }
 
         ShowPage(page);

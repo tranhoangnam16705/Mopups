@@ -43,11 +43,11 @@ public class AndroidMopups : IPopupPlatform
     {
         HandleAccessibility(true, page.DisableAndroidAccessibilityHandling, page);
 
-        page.Parent = IPlatformApplication.Current.Application.Windows[0].Content as Element;
+        page.Parent = IPlatformApplication.Current!.Application.Windows[0].Content as Element;
         //var mainPage = (Element)MauiApplication.Current.Application.Windows[0].Content;
         //mainPage.AddLogicalChild(page);
 
-        var handler = page.Handler ??= new PopupPageHandler(page.Parent.FindMauiContext());
+        var handler = page.Handler ??= new PopupPageHandler(page.Parent!.FindMauiContext()!);
 
         var androidNativeView = handler.PlatformView as Android.Views.View;
         DecoreView?.AddView(androidNativeView);
@@ -87,7 +87,7 @@ public class AndroidMopups : IPopupPlatform
 
         if(showPopup)
         {
-            Page? mainPage = popup.Parent as Page ?? Application.Current?.MainPage;
+            Page? mainPage = popup.Parent as Page ?? Application.Current?.Windows.FirstOrDefault()?.Page;
 
             if(mainPage is null)
             {

@@ -15,7 +15,7 @@ namespace Mopups.Platforms.iOS
     internal class PopupPageRenderer : UIViewController
     {
         private PopupPageHandler? _renderer;
-        private readonly UIGestureRecognizer _tapGestureRecognizer;
+        private readonly UIGestureRecognizer? _tapGestureRecognizer;
         private NSObject? _willChangeFrameNotificationObserver;
         private NSObject? _willHideNotificationObserver;
         private bool _isDisposed;
@@ -42,8 +42,9 @@ namespace Mopups.Platforms.iOS
         {
             if (disposing)
             {
-                _renderer.ViewController.View?.RemoveGestureRecognizer(_tapGestureRecognizer);
-                _renderer = null; 
+                if (_tapGestureRecognizer != null)
+                    _renderer?.ViewController?.View?.RemoveGestureRecognizer(_tapGestureRecognizer);
+                _renderer = null;
             }
 
             base.Dispose(disposing);
@@ -53,13 +54,14 @@ namespace Mopups.Platforms.iOS
 
         private void OnTap(UITapGestureRecognizer e)
         {
-            var view = e.View.Subviews.First();
+            var view = e.View?.Subviews.First();
+            if (view == null) return;
             var location = e.LocationInView(view);
             var subview = view.HitTest(location, null);
 
             if (Equals(subview, view))
             {
-                ((PopupPage)Handler.VirtualView).SendBackgroundClick();
+                ((PopupPage)Handler!.VirtualView).SendBackgroundClick();
             }
         }
 
@@ -74,13 +76,13 @@ namespace Mopups.Platforms.iOS
 
             void UpdateSize(PopupPageRenderer handler)
             {
-                var currentElement = ((PopupPage)Handler.VirtualView);
+                var currentElement = Handler == null ? null : ((PopupPage)Handler.VirtualView);
 
-                if (handler.Handler.PlatformView?.Superview?.Frame == null || currentElement == null)
+                if (handler.Handler?.PlatformView?.Superview?.Frame == null || currentElement == null)
                     return;
 
                 var superviewFrame = handler.Handler.PlatformView.Superview.Frame;
-                var applicationFrame = UIScreen.MainScreen.ApplicationFrame;
+                var applicationFrame = UIScreen.MainScreen.Bounds;
 
                 var systemPadding = new Thickness
                 {
@@ -90,12 +92,12 @@ namespace Mopups.Platforms.iOS
                     Bottom = applicationFrame.Bottom - applicationFrame.Height - applicationFrame.Top + handler.KeyboardBounds.Height
                 };
 
-                if ((handler.Handler.VirtualView.Width != superviewFrame.Width && handler.Handler.VirtualView.Height != superviewFrame.Height)
+                if ((handler.Handler!.VirtualView.Width != superviewFrame.Width && handler.Handler.VirtualView.Height != superviewFrame.Height)
                     || currentElement.SystemPadding.Bottom != systemPadding.Bottom)
                 {
                     currentElement.BatchBegin();
                     currentElement.SystemPadding = systemPadding;
-                    currentElement.Layout(new Rect(currentElement.X, currentElement.Y, superviewFrame.Width, superviewFrame.Height));
+                    ((IView)currentElement).Arrange(new Rect(currentElement.X, currentElement.Y, superviewFrame.Width, superviewFrame.Height));
                     currentElement.BatchCommit();
                 }
             }
@@ -108,14 +110,8 @@ namespace Mopups.Platforms.iOS
             ModalPresentationStyle = UIModalPresentationStyle.OverCurrentContext;
             ModalTransitionStyle = UIModalTransitionStyle.CoverVertical;
 
-            _renderer.ViewController.View?.AddGestureRecognizer(_tapGestureRecognizer);
-        }
-
-        public override void ViewDidUnload()
-        {
-            base.ViewDidUnload();
-
-            _renderer.ViewController.View?.RemoveGestureRecognizer(_tapGestureRecognizer);
+            if (_tapGestureRecognizer != null)
+                _renderer?.ViewController?.View?.AddGestureRecognizer(_tapGestureRecognizer);
         }
 
         public override void ViewWillAppear(bool animated)
@@ -196,7 +192,7 @@ namespace Mopups.Platforms.iOS
 
         public override bool PrefersStatusBarHidden()
         {
-            return _renderer?.ViewController.PrefersStatusBarHidden() ?? false;
+            return _renderer?.ViewController?.PrefersStatusBarHidden() ?? false;
         }
 
         public override UIViewController ChildViewControllerForStatusBarStyle()
@@ -206,9 +202,10 @@ namespace Mopups.Platforms.iOS
 
         public override UIStatusBarStyle PreferredStatusBarStyle()
         {
-            return (UIStatusBarStyle)(_renderer?.ViewController.PreferredStatusBarStyle())!;
+            return _renderer?.ViewController?.PreferredStatusBarStyle() ?? UIStatusBarStyle.Default;
         }
 
+#pragma warning disable CA1422
         public override bool ShouldAutorotate()
         {
             if ((ChildViewControllers != null) && (ChildViewControllers.Length > 0))
@@ -226,5 +223,6 @@ namespace Mopups.Platforms.iOS
             }
             return base.ShouldAutorotateToInterfaceOrientation(toInterfaceOrientation);
         }
+#pragma warning restore CA1422
     }
 }

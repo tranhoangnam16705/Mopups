@@ -1,4 +1,5 @@
-﻿using Mopups.Animations;
+﻿#nullable enable
+using Mopups.Animations;
 using Mopups.Pages;
 using Mopups.Services;
 using System.Diagnostics.CodeAnalysis;
@@ -7,7 +8,7 @@ namespace SampleMaui.CSharpMarkup;
 
 public partial class LoginPage : PopupPage
 {
-    public Frame FrameContainer { get; set; }
+    public Border FrameContainer { get; set; }
     public Image? DotNetBotImage { get; set; }
 
     public Entry UsernameEntry { get; set; }
@@ -40,9 +41,9 @@ public partial class LoginPage : PopupPage
     [MemberNotNull(nameof(PasswordEntry))]
     [MemberNotNull(nameof(LoginButton))]
     [MemberNotNull(nameof(FrameContainer))]
-    private Frame GenerateLoginView()
+    private Border GenerateLoginView()
     {
-        FrameContainer = new Frame
+        FrameContainer = new Border
         {
             Margin = new Thickness(1),
             Padding = new Thickness(0),

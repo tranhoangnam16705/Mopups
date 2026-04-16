@@ -7,7 +7,9 @@
 		<UseMaui>true</UseMaui>
 		<UseMauiEssentials>true</UseMauiEssentials>
 		<SingleProject>true</SingleProject>
-		<PackageId>Mopups</PackageId>
+		<Nullable>enable</Nullable>
+		<NoWarn>$(NoWarn);1591</NoWarn>
+		<PackageId>BA.Mopups</PackageId>
 		<Description>Popups for MAUI</Description>
 		<PackageProjectUrl>https://github.com/LuckyDucko/Mopups</PackageProjectUrl>
 		<PackageLicenseExpression>MIT</PackageLicenseExpression>
@@ -22,7 +24,7 @@
 		<Authors>Tyson Hooker,Maksym Koshovyi,Aswin P G, Kirill Lyubimov, Martijn Van Dijk, Shane Neuville</Authors>
 		<Company>$(CompanyName)</Company>
 		<PackageTags>Mopups;Popups;Maui;rg;Xamarin;ios;android;Windows;MacOS;Mopups;Dialogs;macos;windows</PackageTags>
-    <Version>1.0.3</Version>
+    <Version>1.0.4</Version>
 		<Title>Mopups (Maui Popups)</Title>
 		<PackageReleaseNotes>Added in several fixes from the community (THANKYOU!)</PackageReleaseNotes>
 		<IncludeSymbols>True</IncludeSymbols>
